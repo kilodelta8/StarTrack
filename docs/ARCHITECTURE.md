@@ -1,6 +1,6 @@
 # Star Track — System Architecture, Mathematical Formulation & Wire Protocol
 
-**Author:** John Steven Durham (`KD8UFZ`)  
+**Author:** John Durham  
 **Repository:** `https://github.com/kilodelta8/StarTrack`  
 **Document Scope:** Reference specification for `startrack_core`, `startrackd`, and the ESP32-S3 / RP2040 embedded controller firmware.
 

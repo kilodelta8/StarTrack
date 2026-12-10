@@ -1,6 +1,6 @@
 /**
  * @file imu_alignment.cpp
- * @author John Steven Durham (KD8UFZ)
+ * @author John Durham
  * @date 2026-12-09
  * @brief Implementation of 3D IMU pitch/roll/yaw + magnetic declination rotation matrix.
  * @details Constructs the exact SO(3) rotation matrix R_{W<-M} = R_z(-psi_t) * R_x(pitch) * R_y(roll)

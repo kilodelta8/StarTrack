@@ -1,6 +1,6 @@
 /**
  * @file coordinates.hpp
- * @author John Steven Durham (KD8UFZ)
+ * @author John Durham
  * @date 2026-12-09
  * @brief WGS84 geodetic, ECEF, ECI/GMST, ENU topocentric look-angle, and mount-wrap math.
  * @details Provides deterministic 3D vector/matrix primitives, WGS84 geodetic-to-ECEF and

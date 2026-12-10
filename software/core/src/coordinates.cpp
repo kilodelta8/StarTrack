@@ -1,6 +1,6 @@
 /**
  * @file coordinates.cpp
- * @author John Steven Durham (KD8UFZ)
+ * @author John Durham
  * @date 2026-12-09
  * @brief Implementation of WGS84 geodetic, ECEF, ECI/GMST, ENU look-angle, and mount-wrap math.
  * @details All formulas follow docs/ARCHITECTURE.md Sections 2 and 5 with strict validation

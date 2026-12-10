@@ -1,6 +1,6 @@
 /**
  * @file constants.hpp
- * @author John Steven Durham (KD8UFZ)
+ * @author John Durham
  * @date 2026-12-09
  * @brief Physical, geodetic (WGS84), astronomical, and amateur radio RF constants for Star Track.
  * @details Defines constexpr mathematical and physical constants used across coordinate transforms,

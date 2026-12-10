@@ -1,0 +1,200 @@
+# @file release.yml
+# @author John Durham
+# @date 2026-12-09
+# @brief Automated tagged Release workflow for Star Track Linux, macOS Universal2, Firmware, and STL bundles.
+# @details Triggered by semantic version tags (v*.*.*), builds and packages Linux x86_64 and
+#          macOS Universal2 (arm64 + x86_64) software archives, ESP32-S3 firmware binary, and
+#          3D-printable STL zip with SHA-256 checksums, then publishes a GitHub Release.
+
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+
+permissions:
+  contents: write
+
+jobs:
+  package-linux:
+    name: Package Linux x86_64 Release
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends cmake ninja-build pkg-config
+
+      - name: Build and verify Release binaries
+        run: |
+          cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+          cmake --build build --parallel
+          ctest --test-dir build --output-on-failure
+
+      - name: Create Linux tar.gz archive
+        run: |
+          STAGE="dist/StarTrack-${{ github.ref_name }}-linux-x86_64"
+          mkdir -p "${STAGE}/bin" "${STAGE}/scripts"
+          cp build/software/daemon/startrackd "${STAGE}/bin/"
+          cp build/software/cli/startrack-cli "${STAGE}/bin/"
+          cp scripts/install_linux.sh "${STAGE}/scripts/"
+          cp README.md LICENSE "${STAGE}/"
+          tar -C dist -czf "dist/StarTrack-${{ github.ref_name }}-linux-x86_64.tar.gz" "StarTrack-${{ github.ref_name }}-linux-x86_64"
+
+      - name: Upload Linux release archive
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-linux
+          if-no-files-found: error
+          path: dist/StarTrack-${{ github.ref_name }}-linux-x86_64.tar.gz
+
+  package-macos:
+    name: Package macOS Universal2 (arm64 + x86_64) Release
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: brew install cmake ninja
+
+      - name: Build and verify Universal2 Release binaries
+        run: |
+          cmake -B build -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64" \
+            -DCMAKE_OSX_DEPLOYMENT_TARGET="12.0"
+          cmake --build build --parallel
+          ctest --test-dir build --output-on-failure
+
+      - name: Verify Universal2 slices (arm64 + x86_64)
+        run: |
+          lipo -info build/software/daemon/startrackd build/software/cli/startrack-cli
+          for bin in build/software/daemon/startrackd build/software/cli/startrack-cli; do
+            ARCHS="$(lipo -archs "${bin}")"
+            echo "${bin} architectures: ${ARCHS}"
+            [[ "${ARCHS}" == *"arm64"* && "${ARCHS}" == *"x86_64"* ]]
+            otool -L "${bin}"
+          done
+
+      - name: Create macOS Universal2 tar.gz archive
+        run: |
+          STAGE="dist/StarTrack-${{ github.ref_name }}-macos-universal"
+          mkdir -p "${STAGE}/bin" "${STAGE}/scripts"
+          cp build/software/daemon/startrackd "${STAGE}/bin/"
+          cp build/software/cli/startrack-cli "${STAGE}/bin/"
+          cp scripts/install_macos.sh "${STAGE}/scripts/"
+          cp README.md LICENSE "${STAGE}/"
+          tar -C dist -czf "dist/StarTrack-${{ github.ref_name }}-macos-universal.tar.gz" "StarTrack-${{ github.ref_name }}-macos-universal"
+
+      - name: Upload macOS Universal2 release archive
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-macos
+          if-no-files-found: error
+          path: dist/StarTrack-${{ github.ref_name }}-macos-universal.tar.gz
+
+  package-firmware:
+    name: Package ESP32-S3 Firmware Binary
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Cache PlatformIO packages and toolchains
+        uses: actions/cache@v4
+        with:
+          path: ~/.platformio
+          key: ${{ runner.os }}-pio-${{ hashFiles('firmware/platformio.ini') }}
+          restore-keys: |
+            ${{ runner.os }}-pio-
+
+      - name: Install PlatformIO and compile firmware
+        run: |
+          pip install --upgrade platformio
+          pio run -d firmware
+          mkdir -p dist
+          cp firmware/.pio/build/esp32-s3-tmc2209/firmware.bin "dist/StarTrack-${{ github.ref_name }}-esp32s3-firmware.bin"
+
+      - name: Upload firmware release artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-firmware
+          if-no-files-found: error
+          path: dist/StarTrack-${{ github.ref_name }}-esp32s3-firmware.bin
+
+  package-cad:
+    name: Package Hardware STL Zip
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install OpenSCAD and zip
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends openscad zip
+
+      - name: Render Rev 1.0 STL parts and create zip archive
+        run: |
+          mkdir -p dist/stl
+          openscad -o dist/stl/startrack_base_plate.stl -D 'PART_TO_RENDER="base_plate"' hardware/openscad/startrack_az_el_mount.scad
+          openscad -o dist/stl/startrack_u_yoke.stl -D 'PART_TO_RENDER="u_yoke"' hardware/openscad/startrack_az_el_mount.scad
+          openscad -o dist/stl/startrack_boom_saddle.stl -D 'PART_TO_RENDER="boom_saddle"' hardware/openscad/startrack_az_el_mount.scad
+          (cd dist/stl && zip -9 "../StarTrack-${{ github.ref_name }}-hardware-stl.zip" *.stl)
+
+      - name: Upload hardware STL zip artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-cad
+          if-no-files-found: error
+          path: dist/StarTrack-${{ github.ref_name }}-hardware-stl.zip
+
+  release:
+    name: Publish GitHub Release
+    runs-on: ubuntu-latest
+    needs: [package-linux, package-macos, package-firmware, package-cad]
+
+    steps:
+      - name: Download all release artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          merge-multiple: true
+
+      - name: Generate SHA256SUMS.txt
+        run: |
+          cd release-assets
+          sha256sum StarTrack-* > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      - name: Detect pre-release tag suffix
+        id: release_meta
+        run: |
+          TAG="${{ github.ref_name }}"
+          if [[ "${TAG}" == *"-alpha"* || "${TAG}" == *"-beta"* || "${TAG}" == *"-rc"* ]]; then
+            echo "prerelease=true" >> "${GITHUB_OUTPUT}"
+          else
+            echo "prerelease=false" >> "${GITHUB_OUTPUT}"
+          fi
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          prerelease: ${{ steps.release_meta.outputs.prerelease == 'true' }}
+          files: release-assets/*

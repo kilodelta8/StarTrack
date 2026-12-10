@@ -1,6 +1,6 @@
 /**
  * @file pin_config.h
- * @author John Steven Durham (KD8UFZ)
+ * @author John Durham
  * @date 2026-12-09
  * @brief ESP32-S3 Rev 1.0 hardware GPIO pin map and stepper kinematics configuration.
  * @details Defines the exact ESP32-S3-DevKitC-1 pin assignments matching docs/WIRING_AND_BOM.md

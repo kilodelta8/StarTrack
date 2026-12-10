@@ -1,0 +1,164 @@
+# @file ci.yml
+# @author John Durham
+# @date 2026-12-09
+# @brief Continuous Integration workflow for Star Track software (Linux & macOS Universal2), firmware, and CAD.
+# @details Runs cross-platform C++20 builds and CTest suites on Ubuntu x86_64 and macOS Universal2
+#          (arm64 + x86_64, deployment target 12.0), verifies PlatformIO ESP32-S3 firmware
+#          compilation, and exports printable Rev 1.0 OpenSCAD STL artifacts on push/PR to main.
+
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build-software:
+    name: Build & Test Software (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            artifact_name: startrack-linux-x86_64
+          - os: macos-latest
+            artifact_name: startrack-macos-universal
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Linux build dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends cmake ninja-build pkg-config
+
+      - name: Install macOS build dependencies
+        if: runner.os == 'macOS'
+        run: brew install cmake ninja
+
+      - name: Configure CMake (Linux Release / Ninja)
+        if: runner.os == 'Linux'
+        run: cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+
+      - name: Configure CMake (macOS Universal2 arm64+x86_64 / Ninja)
+        if: runner.os == 'macOS'
+        run: |
+          cmake -B build -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64" \
+            -DCMAKE_OSX_DEPLOYMENT_TARGET="12.0"
+
+      - name: Build C++20 targets
+        run: cmake --build build --parallel
+
+      - name: Run CTest unit test suite
+        run: ctest --test-dir build --output-on-failure
+
+      - name: Verify compiled CLI and daemon binaries
+        run: |
+          ./build/software/daemon/startrackd --version
+          ./build/software/cli/startrack-cli --version
+
+      - name: Verify macOS Universal2 slices (arm64 + x86_64) and system-only linkage
+        if: runner.os == 'macOS'
+        run: |
+          lipo -info build/software/daemon/startrackd build/software/cli/startrack-cli
+          for bin in build/software/daemon/startrackd build/software/cli/startrack-cli; do
+            ARCHS="$(lipo -archs "${bin}")"
+            echo "${bin} architectures: ${ARCHS}"
+            [[ "${ARCHS}" == *"arm64"* && "${ARCHS}" == *"x86_64"* ]]
+            otool -L "${bin}"
+          done
+
+      - name: Upload compiled binaries
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact_name }}
+          if-no-files-found: error
+          path: |
+            build/software/daemon/startrackd
+            build/software/cli/startrack-cli
+
+  build-firmware:
+    name: Build ESP32-S3 Firmware (PlatformIO)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Cache PlatformIO packages and toolchains
+        uses: actions/cache@v4
+        with:
+          path: ~/.platformio
+          key: ${{ runner.os }}-pio-${{ hashFiles('firmware/platformio.ini') }}
+          restore-keys: |
+            ${{ runner.os }}-pio-
+
+      - name: Install PlatformIO CLI
+        run: pip install --upgrade platformio
+
+      - name: Compile ESP32-S3 Rev 1.0 firmware
+        run: pio run -d firmware
+
+      - name: Upload firmware binary artifact
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: startrack-esp32s3-firmware
+          if-no-files-found: error
+          path: firmware/.pio/build/esp32-s3-tmc2209/firmware.bin
+
+  render-cad:
+    name: Export Parametric OpenSCAD STL Parts
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install OpenSCAD
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends openscad
+
+      - name: Render Rev 1.0 printable STL meshes
+        run: |
+          mkdir -p dist/stl
+          openscad -o dist/stl/startrack_base_plate.stl -D 'PART_TO_RENDER="base_plate"' hardware/openscad/startrack_az_el_mount.scad
+          openscad -o dist/stl/startrack_u_yoke.stl -D 'PART_TO_RENDER="u_yoke"' hardware/openscad/startrack_az_el_mount.scad
+          openscad -o dist/stl/startrack_boom_saddle.stl -D 'PART_TO_RENDER="boom_saddle"' hardware/openscad/startrack_az_el_mount.scad
+          test -s dist/stl/startrack_base_plate.stl
+          test -s dist/stl/startrack_u_yoke.stl
+          test -s dist/stl/startrack_boom_saddle.stl
+          ls -lh dist/stl/
+
+      - name: Upload STL hardware artifacts
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: startrack-stl-parts
+          if-no-files-found: error
+          path: dist/stl/*.stl

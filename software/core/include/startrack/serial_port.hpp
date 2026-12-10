@@ -1,6 +1,6 @@
 /**
  * @file serial_port.hpp
- * @author John Steven Durham (KD8UFZ)
+ * @author John Durham
  * @date 2026-12-09
  * @brief Cross-platform USB-CDC serial port discovery for Ubuntu Linux (OrdnanceOS) and macOS.
  * @details Enumerates and ranks candidate serial device paths across Linux (/dev/startrack,

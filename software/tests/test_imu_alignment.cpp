@@ -1,6 +1,6 @@
 /**
  * @file test_imu_alignment.cpp
- * @author John Steven Durham (KD8UFZ)
+ * @author John Durham
  * @date 2026-12-09
  * @brief Unit tests for the 3D IMU pitch/roll/yaw + magnetic declination rotation matrix.
  * @details Verifies SO(3) orthonormality, determinant +1, heading + magnetic declination offsets,

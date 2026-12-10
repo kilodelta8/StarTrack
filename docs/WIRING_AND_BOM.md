@@ -1,6 +1,6 @@
 # Star Track — Rev 1.0 Head Unit Wiring Reference & Bill of Materials (BOM)
 
-**Author:** John Steven Durham (`KD8UFZ`)  
+**Author:** John Durham  
 **Hardware Revision:** Tripod Head Unit **Rev 1.0**  
 **Scope:** Complete Rev 1.0 mechanical & electronics BOM, torque/resolution engineering budget, ESP32-S3 GPIO pinout (synced with [`firmware/src/pin_config.h`](../firmware/src/pin_config.h)), RF choking guidelines, and turnkey COTS mount alternative.
 

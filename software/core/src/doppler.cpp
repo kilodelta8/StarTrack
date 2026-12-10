@@ -1,6 +1,6 @@
 /**
  * @file doppler.cpp
- * @author John Steven Durham (KD8UFZ)
+ * @author John Durham
  * @date 2026-12-09
  * @brief Implementation of VHF/UHF satellite Doppler shift and transponder tuning solver.
  * @details Supports classical first-order and longitudinal relativistic Doppler equations across

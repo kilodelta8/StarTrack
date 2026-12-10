@@ -1,6 +1,6 @@
 /**
  * @file startrack_az_el_mount.scad
- * @author John Steven Durham (KD8UFZ)
+ * @author John Durham
  * @date 2026-12-09
  * @brief Parametric 3D-printable Rev 1.0 Tripod Head Unit CAD for Star Track Az/El Rotator.
  * @details Models the finalized Rev 1.0 mechanical head unit built around:

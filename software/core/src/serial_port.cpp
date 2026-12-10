@@ -1,6 +1,6 @@
 /**
  * @file serial_port.cpp
- * @author John Steven Durham (KD8UFZ)
+ * @author John Durham
  * @date 2026-12-09
  * @brief Cross-platform USB-CDC serial port classification and discovery for Linux and macOS.
  * @details Inspects /dev (or a specified mock directory during unit testing) to locate and

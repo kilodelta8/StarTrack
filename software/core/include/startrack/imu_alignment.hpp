@@ -1,6 +1,6 @@
 /**
  * @file imu_alignment.hpp
- * @author John Steven Durham (KD8UFZ)
+ * @author John Durham
  * @date 2026-12-09
  * @brief 3D IMU pitch/roll/yaw + magnetic declination rotation matrix for auto-leveling & True North.
  * @details Transforms desired sky pointing coordinates in local True ENU into the tilted,

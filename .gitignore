@@ -1,5 +1,7 @@
-# Build outputs (CMake / C++ / PlatformIO)
+# Build outputs (CMake / C++ / PlatformIO / Pages staging)
 build/
+_site/
+dist/
 cmake-build-*/
 out/
 *.o
@@ -24,8 +26,6 @@ __pycache__/
 *.py[cod]
 .venv/
 venv/
-/WebApp/venv
-/WebApp/de421.bsp
 
 # Ephemeris / TLE runtime caches
 *.tle.cache

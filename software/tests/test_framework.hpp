@@ -1,6 +1,6 @@
 /**
  * @file test_framework.hpp
- * @author John Steven Durham (KD8UFZ)
+ * @author John Durham
  * @date 2026-12-09
  * @brief Lightweight zero-dependency C++20 unit testing harness for offline OrdnanceOS builds.
  * @details Provides assertion macros (STARTRACK_EXPECT_TRUE, STARTRACK_EXPECT_EQ,

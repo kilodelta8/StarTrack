@@ -1,6 +1,6 @@
 # Star Track — Upstream Open-Source Contribution & Integration Roadmap
 
-**Author:** John Steven Durham (`KD8UFZ`)  
+**Author:** John Durham  
 **Target Ecosystems:** Hamlib (`Hamlib/Hamlib`), SatDump (`SatDump/SatDump`), Gpredict (`csete/gpredict`), PREDICT / Flyby / Look4Sat.
 
 ---

@@ -1,6 +1,6 @@
 /**
  * @file test_doppler.cpp
- * @author John Steven Durham (KD8UFZ)
+ * @author John Durham
  * @date 2026-12-09
  * @brief Unit tests for VHF/UHF satellite Doppler shift and transponder frequency solvers.
  * @details Verifies radial velocity sign conventions, ISS FM crossband repeater shifts,

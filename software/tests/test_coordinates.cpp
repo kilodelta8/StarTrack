@@ -1,6 +1,6 @@
 /**
  * @file test_coordinates.cpp
- * @author John Steven Durham (KD8UFZ)
+ * @author John Durham
  * @date 2026-12-09
  * @brief Unit tests for WGS84 geodetic/ECEF/ENU/ECI coordinate transforms and mount wrap logic.
  * @details Validates ellipsoid round-trips, cardinal ENU look angles, radial velocity signs,
@@ -25,7 +25,7 @@ int main() {
             {0.0, 0.0, 0.0},
             {90.0, 0.0, 120.5},
             {-90.0, 0.0, 2835.0},
-            {39.9612, -82.9988, 275.0},   // Central Ohio (KD8UFZ)
+            {39.9612, -82.9988, 275.0},   // Central Ohio
             {27.9881, 86.9250, 8848.86},  // Mt. Everest
             {-33.8688, 151.2093, 42.0}    // Sydney
         };

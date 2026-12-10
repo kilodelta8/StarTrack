@@ -1,6 +1,6 @@
 /**
  * @file protocol.hpp
- * @author John Steven Durham (KD8UFZ)
+ * @author John Durham
  * @date 2026-12-09
  * @brief Parsers and formatters for Hamlib rotctld, EasyComm II, Yaesu GS-232B, and StarTrack $ST frames.
  * @details Implements deterministic protocol parsing and formatting without dynamic regex overhead,

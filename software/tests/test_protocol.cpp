@@ -1,6 +1,6 @@
 /**
  * @file test_protocol.cpp
- * @author John Steven Durham (KD8UFZ)
+ * @author John Durham
  * @date 2026-12-09
  * @brief Unit tests for rotctld, EasyComm II, GS-232B, StarTrack $ST CRC-16, and serial discovery.
  * @details Verifies protocol command parsing, response formatting, standard CRC-16/CCITT-FALSE

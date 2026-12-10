@@ -1,6 +1,6 @@
 /**
  * @file protocol.cpp
- * @author John Steven Durham (KD8UFZ)
+ * @author John Durham
  * @date 2026-12-09
  * @brief Implementation of Hamlib rotctld, EasyComm II, Yaesu GS-232B, and StarTrack $ST parsers.
  * @details Provides strict, allocation-light command parsing, formatting, and CRC-16/CCITT-FALSE

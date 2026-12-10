@@ -1,0 +1,12 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Star Track
+GenericName=Satellite Antenna Rotator Controller
+Comment=Portable Az/El VHF/UHF satellite & celestial antenna rotator and tracking suite (OrdnanceOS)
+Exec=startrack-cli
+Icon=startrack
+Terminal=true
+Categories=HamRadio;Network;Utility;
+Keywords=satellite;rotator;hamlib;rotctld;amateur radio;yagi;azel;doppler;ordnanceos;
+StartupNotify=false

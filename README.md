@@ -1,9 +1,15 @@
 # Star Track (`kilodelta8/StarTrack`)
 
+[![CI](https://github.com/kilodelta8/StarTrack/actions/workflows/ci.yml/badge.svg)](https://github.com/kilodelta8/StarTrack/actions/workflows/ci.yml)
+[![Release](https://github.com/kilodelta8/StarTrack/actions/workflows/release.yml/badge.svg)](https://github.com/kilodelta8/StarTrack/actions/workflows/release.yml)
+[![GitHub Pages](https://github.com/kilodelta8/StarTrack/actions/workflows/pages.yml/badge.svg)](https://kilodelta8.github.io/StarTrack/)
+
+**Project Website:** [https://kilodelta8.github.io/StarTrack/](https://kilodelta8.github.io/StarTrack/) · **Ecosystem:** [OrdnanceOS](https://kilodelta8.github.io/OrdnanceOS/)
+
 ![Star Track Logo](./assets/logo_final_001.png)
 
 > **Portable, Tripod-Mounted Azimuth/Elevation VHF/UHF Satellite & Celestial Antenna Rotator and Cross-Platform Tracking Suite**  
-> **Author:** John Steven Durham (`KD8UFZ`) · **Ecosystem:** OrdnanceOS (Ubuntu Linux & macOS) · **License:** MIT
+> **Author:** John Durham · **Ecosystem:** OrdnanceOS (Ubuntu Linux & macOS) · **License:** MIT
 
 ---
 

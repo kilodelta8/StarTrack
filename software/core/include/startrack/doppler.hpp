@@ -1,6 +1,6 @@
 /**
  * @file doppler.hpp
- * @author John Steven Durham (KD8UFZ)
+ * @author John Durham
  * @date 2026-12-09
  * @brief Real-time Doppler shift and amateur radio satellite transponder frequency solver.
  * @details Computes first-order and longitudinal relativistic Doppler shifts across VHF/UHF
