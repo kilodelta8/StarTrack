@@ -1,9 +1,40 @@
-/.vscode/
-.vscode
+# Build outputs (CMake / C++ / PlatformIO)
+build/
+cmake-build-*/
+out/
+*.o
+*.obj
+*.a
+*.so
+*.dylib
+*.exe
+.pio/
+
+# IDE & OS artifacts
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+*~
 notes.txt
-notes.txt
+
+# Python & virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
 /WebApp/venv
 /WebApp/de421.bsp
+
+# Ephemeris / TLE runtime caches
+*.tle.cache
+data/cache/
+
+# CAD generated exports (keep source .scad / .svg / .dxf)
+hardware/openscad/*.stl
+hardware/openscad/*.3mf
+
+# Legacy draft assets
 /assets/logo001.png
 /assets/logo002.png
-.DS_Store
