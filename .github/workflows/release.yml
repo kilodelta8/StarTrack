@@ -86,10 +86,11 @@ jobs:
       - name: Create macOS Universal2 tar.gz archive
         run: |
           STAGE="dist/StarTrack-${{ github.ref_name }}-macos-universal"
-          mkdir -p "${STAGE}/bin" "${STAGE}/scripts"
+          mkdir -p "${STAGE}/bin" "${STAGE}/scripts" "${STAGE}/icons"
           cp build/software/daemon/startrackd "${STAGE}/bin/"
           cp build/software/cli/startrack-cli "${STAGE}/bin/"
           cp scripts/install_macos.sh "${STAGE}/scripts/"
+          cp assets/icons/macos/startrack.icns "${STAGE}/icons/"
           cp README.md LICENSE "${STAGE}/"
           tar -C dist -czf "dist/StarTrack-${{ github.ref_name }}-macos-universal.tar.gz" "StarTrack-${{ github.ref_name }}-macos-universal"
 
@@ -112,7 +113,6 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-          cache: "pip"
 
       - name: Cache PlatformIO packages and toolchains
         uses: actions/cache@v4

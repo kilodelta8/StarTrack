@@ -5,9 +5,9 @@
 
 ---
 
-## 1. Zero-Modification Compatibility (Works Today)
+## 1. Out-of-the-Box Protocol Compatibility
 
-Before any upstream Pull Requests are merged, Star Track provides full drop-in interoperability through three standard protocols implemented in `software/core/include/startrack/protocol.hpp`:
+Without any upstream patches, Star Track works directly with existing satellite tracking tools through three standard protocols implemented in `software/core/include/startrack/protocol.hpp`:
 
 | Ecosystem Tool | Transport | Protocol | Default Port / Device |
 | :--- | :--- | :--- | :--- |
@@ -20,7 +20,7 @@ Before any upstream Pull Requests are merged, Star Track provides full drop-in i
 
 ## 2. Hamlib Native Backend PR Roadmap (`ROT_MODEL_STARTRACK`)
 
-Adding a first-class native rotator backend to [Hamlib](https://github.com/Hamlib/Hamlib) enables tools to access Star Track's extended telemetry (IMU tilt/heading, GPS fix, homing status, and CRC-16 framed reliability) directly via `rotctl -m <ID>` without falling back to legacy ASCII protocols.
+Adding a native rotator backend to [Hamlib](https://github.com/Hamlib/Hamlib) lets client tools read Star Track's extended telemetry (IMU tilt/heading, GPS fix, homing state, and CRC-16 framed commands) via `rotctl -m <ID>` instead of relying on legacy ASCII protocols.
 
 ### 2.1 Architectural Files to Add/Modify in Hamlib
 

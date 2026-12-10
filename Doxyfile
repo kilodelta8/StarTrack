@@ -1,0 +1,113 @@
+# @file Doxyfile
+# @author John Durham
+# @date 2026-12-10
+# @brief Doxygen configuration for StarTrack C++20 core/daemon/CLI, ESP32-S3 firmware, scripts, and docs.
+
+#---------------------------------------------------------------------------
+# Project settings
+#---------------------------------------------------------------------------
+DOXYFILE_ENCODING      = UTF-8
+PROJECT_NAME           = "StarTrack"
+PROJECT_NUMBER         = "0.1.0"
+PROJECT_BRIEF          = "Portable Azimuth-Elevation Satellite & Celestial Antenna Rotator for OrdnanceOS and macOS"
+OUTPUT_DIRECTORY       = docs/doxygen
+CREATE_SUBDIRS         = NO
+ALLOW_UNICODE_NAMES    = YES
+OUTPUT_LANGUAGE        = English
+BRIEF_MEMBER_DESC      = YES
+REPEAT_BRIEF           = YES
+FULL_PATH_NAMES        = YES
+STRIP_FROM_PATH        = .
+SHORT_NAMES            = NO
+JAVADOC_AUTOBRIEF      = YES
+MARKDOWN_SUPPORT       = YES
+TOC_INCLUDE_HEADINGS   = 3
+AUTOLINK_SUPPORT       = YES
+BUILTIN_STL_SUPPORT    = YES
+
+#---------------------------------------------------------------------------
+# Extraction & parsing behavior
+#---------------------------------------------------------------------------
+EXTRACT_ALL            = YES
+EXTRACT_PRIVATE        = NO
+EXTRACT_PACKAGE        = NO
+EXTRACT_STATIC         = YES
+EXTRACT_LOCAL_CLASSES  = YES
+HIDE_UNDOC_MEMBERS     = NO
+HIDE_UNDOC_CLASSES     = NO
+CASE_SENSE_NAMES       = SYSTEM
+SORT_MEMBER_DOCS       = YES
+SORT_BRIEF_DOCS        = NO
+QUIET                  = YES
+WARNINGS               = YES
+WARN_IF_UNDOCUMENTED   = NO
+WARN_IF_DOC_ERROR      = YES
+WARN_NO_PARAMDOC       = NO
+
+# Parse Doxygen tags (@file, @brief, @param, @return) inside Python ''' docstrings
+PYTHON_DOCSTRING       = NO
+
+#---------------------------------------------------------------------------
+# Input paths and filters
+#---------------------------------------------------------------------------
+INPUT                  = README.md \
+                         docs \
+                         software/core \
+                         software/daemon \
+                         software/cli \
+                         firmware/src \
+                         scripts \
+                         packaging
+INPUT_ENCODING         = UTF-8
+FILE_PATTERNS          = *.c \
+                         *.cpp \
+                         *.h \
+                         *.hpp \
+                         *.py \
+                         *.sh \
+                         *.md
+RECURSIVE              = YES
+EXCLUDE                = build \
+                         dist \
+                         .git \
+                         docs/doxygen \
+                         _site \
+                         firmware/.pio
+EXCLUDE_SYMLINKS       = NO
+USE_MDFILE_AS_MAINPAGE = README.md
+SOURCE_BROWSER         = YES
+INLINE_SOURCES         = NO
+STRIP_CODE_COMMENTS    = YES
+REFERENCED_BY_RELATION = YES
+REFERENCES_RELATION    = YES
+
+#---------------------------------------------------------------------------
+# HTML output
+#---------------------------------------------------------------------------
+GENERATE_HTML          = YES
+HTML_OUTPUT            = html
+HTML_FILE_EXTENSION    = .html
+HTML_COLORSTYLE        = DARK
+HTML_DYNAMIC_SECTIONS  = YES
+GENERATE_TREEVIEW      = YES
+DISABLE_INDEX          = NO
+SEARCHENGINE           = YES
+GENERATE_LATEX         = NO
+GENERATE_MAN           = NO
+GENERATE_XML           = NO
+
+#---------------------------------------------------------------------------
+# Graphviz / Dot diagrams (falls back gracefully when dot is absent)
+#---------------------------------------------------------------------------
+HAVE_DOT               = YES
+UML_LOOK               = YES
+CLASS_GRAPH            = YES
+COLLABORATION_GRAPH    = YES
+INCLUDE_GRAPH          = YES
+INCLUDED_BY_GRAPH      = YES
+CALL_GRAPH             = NO
+CALLER_GRAPH           = NO
+DOT_IMAGE_FORMAT       = svg
+INTERACTIVE_SVG        = YES
+DOT_TRANSPARENT        = YES
+DOT_MULTI_TARGETS      = YES

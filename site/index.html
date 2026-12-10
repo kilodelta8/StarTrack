@@ -2,18 +2,18 @@
 <!--
   @file index.html
   @author John Durham
-  @date 2026-12-09
-  @brief Official GitHub Pages landing site for Project Star Track (kilodelta8/StarTrack).
-  @details Zero-dependency responsive dark-mode engineering site showcasing the Rev 1.0
-           tripod-mounted Az/El VHF/UHF antenna rotator, C++20 orbital & Doppler software
-           stack, zoomable architecture/wiring diagrams, and OrdnanceOS ecosystem links.
+  @date 2026-12-10
+  @brief GitHub Pages landing site for Project Star Track (kilodelta8/StarTrack).
+  @details Dark-mode static site covering the Rev 1.0 tripod-mounted Az/El VHF/UHF rotator,
+           C++20 tracking core/daemon/CLI, macOS Universal2 and Linux downloads, Doxygen
+           API reference link (./api/index.html), zoomable blueprints, and OrdnanceOS links.
 -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Star Track — Portable Az/El Satellite Antenna Rotator | OrdnanceOS</title>
-  <meta name="description" content="Open-source portable tripod-mounted Azimuth/Elevation VHF/UHF Yagi antenna rotator and cross-platform C++20 tracking suite for OrdnanceOS (Ubuntu Linux) and macOS.">
+  <meta name="description" content="Open-source portable tripod-mounted Azimuth/Elevation VHF/UHF Yagi antenna rotator and C++20 tracking suite for OrdnanceOS (Ubuntu Linux) and macOS Universal2.">
   <meta name="theme-color" content="#080c11">
 
   <link rel="icon" href="assets/icons/web/favicon.ico" sizes="any">
@@ -33,7 +33,8 @@
         <a href="#diagrams">Diagrams</a>
         <a href="#hardware">Head Unit</a>
         <a href="#software">Software</a>
-        <a href="https://github.com/kilodelta8/StarTrack/releases" target="_blank" rel="noopener">Releases</a>
+        <a href="#downloads">Downloads</a>
+        <a href="./api/index.html">API Reference</a>
         <a class="nav-ordnance" href="https://kilodelta8.github.io/OrdnanceOS/" target="_blank" rel="noopener">OrdnanceOS &nearr;</a>
       </nav>
     </div>
@@ -48,21 +49,22 @@
           <h1>Portable Az/El Satellite &amp; Celestial Antenna Rotator</h1>
           <p class="hero-lead">
             Field-deployable tripod-mounted VHF/UHF Yagi rotator with BNO055 + GPS auto-north leveling,
-            real-time Doppler shift compensation, and native Hamlib <code>rotctld</code> / <code>rigctld</code>
-            interoperability for <strong>Ubuntu Linux (OrdnanceOS)</strong> and <strong>macOS Universal2</strong>.
+            real-time Doppler compensation, and native Hamlib <code>rotctld</code> / <code>rigctld</code>
+            support for <strong>Ubuntu Linux (OrdnanceOS)</strong> and <strong>macOS Universal2</strong>.
           </p>
 
           <div class="cta-row">
             <a class="btn btn-primary" href="https://github.com/kilodelta8/StarTrack/releases" target="_blank" rel="noopener">Download Releases</a>
-            <a class="btn btn-secondary" href="https://github.com/kilodelta8/StarTrack" target="_blank" rel="noopener">Source Repository</a>
-            <a class="btn btn-ordnance" href="https://kilodelta8.github.io/OrdnanceOS/" target="_blank" rel="noopener">OrdnanceOS Suite &nearr;</a>
+            <a class="btn btn-secondary" href="./api/index.html">API Reference</a>
+            <a class="btn btn-secondary" href="https://github.com/kilodelta8/StarTrack" target="_blank" rel="noopener">Source Repo</a>
+            <a class="btn btn-ordnance" href="https://kilodelta8.github.io/OrdnanceOS/" target="_blank" rel="noopener">OrdnanceOS &nearr;</a>
           </div>
 
           <div class="spec-pills">
             <span class="pill">0.018&deg;&ndash;0.036&deg; Step Res</span>
             <span class="pill">10 Nm Planetary Torque</span>
             <span class="pill">ESP32-S3 + BNO055 + GPS</span>
-            <span class="pill">Hamlib &bull; Gpredict &bull; SatDump</span>
+            <span class="pill">macOS Universal2 &bull; Linux</span>
           </div>
         </div>
 
@@ -92,7 +94,7 @@
               type="button"
               data-src="assets/StarTrackBuildInfo.jpeg"
               data-title="Star Track — System Architecture &amp; Orbital Doppler Pipeline"
-              data-caption="End-to-end signal flow from NORAD/CelesTrak TLE ingestion and GPS/IMU alignment through startrackd, Hamlib rotctld/rigctld, Gpredict/SatDump, and stepper firmware.">
+              data-caption="Signal flow from NORAD/CelesTrak TLE ingestion and GPS/IMU alignment through startrackd, Hamlib rotctld/rigctld, Gpredict/SatDump, and stepper firmware.">
               <img src="assets/StarTrackBuildInfo.jpeg" alt="Star Track system architecture and orbital Doppler pipeline" loading="lazy">
               <span class="zoom-badge">Zoom</span>
             </button>
@@ -124,7 +126,7 @@
               type="button"
               data-src="assets/StarTrackBuildPlans-SatelliteRotatorHeadUnit.jpeg"
               data-title="Rev 1.0 Head Unit — Electronics Wiring Schematic"
-              data-caption="Complete ESP32-S3-DevKitC-1 GPIO 4-15 wiring map connecting dual BTT TMC2209 drivers, Adafruit BNO055 9-DoF IMU (I2C), Adafruit Ultimate GPS PA1616D (UART2), PiBot endstops, and 12 V LiFePO4 / LM2596 5 V power.">
+              data-caption="ESP32-S3-DevKitC-1 GPIO 4-15 wiring map connecting dual BTT TMC2209 drivers, Adafruit BNO055 9-DoF IMU (I2C), Adafruit Ultimate GPS PA1616D (UART2), PiBot endstops, and 12 V LiFePO4 / LM2596 5 V power.">
               <img src="assets/StarTrackBuildPlans-SatelliteRotatorHeadUnit.jpeg" alt="Star Track Rev 1.0 ESP32-S3 wiring schematic" loading="lazy">
               <span class="zoom-badge">Zoom</span>
             </button>
@@ -144,9 +146,9 @@
           <p class="section-kicker">Hardware — Rev 1.0 Tripod Head Unit</p>
           <h2>No-CNC Fabrication &amp; Autonomous Sensor Alignment</h2>
           <p class="section-desc">
-            Designed for rapid field deployment on any heavy-duty 3/8&Prime;-16 camera tripod using
+            Built for quick field deployment on a heavy-duty 3/8&Prime;-16 camera tripod using
             off-the-shelf planetary NEMA 17 motors, Pololu aluminum brackets, and 3D-printable PETG/ASA
-            mounts—with zero manual compass alignment required.
+            mounts—with no manual compass alignment needed.
           </p>
         </div>
 
@@ -164,7 +166,7 @@
           <article class="card">
             <h3>Auto-North &amp; 3D Tilt Compensation</h3>
             <p>
-              An embedded <code>ESP32-S3</code> fuses an Adafruit <code>BNO055</code> 9-DoF IMU and
+              An embedded <code>ESP32-S3</code> reads an Adafruit <code>BNO055</code> 9-DoF IMU and
               <code>PA1616D</code> GPS receiver to measure tripod roll, pitch, magnetic-declination-corrected
               True North, Maidenhead grid square, and UTC—rotating every Az/El command automatically.
             </p>
@@ -172,11 +174,11 @@
           </article>
 
           <article class="card">
-            <h3>RF-Hardened Field Power &amp; Slip Ring</h3>
+            <h3>RF-Hardened Power &amp; Slip Ring</h3>
             <p>
-              Runs directly from OrdnanceOS 12 V LiFePO4 packs with an LM2596 5 V logic rail,
-              SparkFun 6-wire capsule slip ring for continuous 360&deg; rotation, and Fair-Rite
-              Type-31/43 chokes for clean 144/435 MHz full-duplex operation.
+              Runs directly from OrdnanceOS 12 V LiFePO4 packs (5 A fuse) with an LM2596 5 V logic rail,
+              SparkFun 6-wire capsule slip ring for continuous 360&deg; azimuth rotation, and Fair-Rite
+              Type-31/43 chokes on all RF-exposed harnesses.
             </p>
             <div class="card-meta">COTS Alt: Sky-Watcher AZ-GTi supported</div>
           </article>
@@ -229,7 +231,7 @@
       <div class="container">
         <div class="section-header">
           <p class="section-kicker">Software — Cross-Platform C++20 Engine</p>
-          <h2>Standalone Tracker &amp; Drop-In Hamlib Backend</h2>
+          <h2>Standalone Tracker &amp; Hamlib Backend</h2>
           <p class="section-desc">
             Zero third-party runtime dependencies for air-gapped OrdnanceOS deployments. Compiles cleanly
             on Ubuntu Linux (<code>x86_64</code> / Raspberry Pi <code>ARM64</code>) and macOS Universal2
@@ -242,8 +244,7 @@
             <h3>Orbital &amp; Celestial Tracking</h3>
             <p>
               WGS84 geodetic &harr; ECEF &harr; ENU topocentric look angles, IAU-82 GMST inertial rotation,
-              SGP4/SDP4 orbital &amp; lunar/solar ephemeris readiness, azimuth cable-wrap overlap (0&deg;&ndash;450&deg;),
-              and 180&deg; zenith flip solver.
+              azimuth cable-wrap overlap (0&deg;&ndash;450&deg;), and 180&deg; elevation zenith flip logic.
             </p>
             <div class="card-meta">startrack_core &bull; 100% CTest verified</div>
           </article>
@@ -261,7 +262,7 @@
           <article class="card">
             <h3>Hamlib, Gpredict &amp; SatDump Ready</h3>
             <p>
-              <code>startrackd</code> exposes a native Hamlib <code>rotctld</code> TCP server (<code>:4533</code>)
+              <code>startrackd</code> exposes a Hamlib <code>rotctld</code> TCP server (<code>:4533</code>)
               plus EasyComm II and Yaesu GS-232B parsers, connecting straight into Gpredict, SatDump,
               PREDICT, Flyby, and <code>rigctld</code> (<code>:4532</code>).
             </p>
@@ -277,8 +278,59 @@ cmake --build build --parallel
 ctest --test-dir build --output-on-failure</code></pre>
 
         <div class="link-strip">
+          <a class="btn btn-primary" href="./api/index.html">Browse Doxygen API Reference</a>
           <a class="btn btn-secondary" href="https://github.com/kilodelta8/StarTrack/blob/main/docs/ARCHITECTURE.md" target="_blank" rel="noopener">Math &amp; Wire Protocol Spec</a>
           <a class="btn btn-secondary" href="https://github.com/kilodelta8/StarTrack/blob/main/docs/UPSTREAM_OSS.md" target="_blank" rel="noopener">Hamlib / SatDump PR Roadmap</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- DOWNLOADS & RELEASE BUNDLES -->
+    <section id="downloads" class="section">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Prebuilt Releases &amp; Firmware</p>
+          <h2>Linux, macOS Universal2, ESP32-S3 &amp; STL Packages</h2>
+          <p class="section-desc">
+            Every tagged release publishes verified archives with <code>SHA256SUMS.txt</code> on GitHub Releases.
+          </p>
+        </div>
+
+        <div class="card-grid">
+          <article class="card">
+            <h3>macOS Universal2 (Apple Silicon + Intel)</h3>
+            <p>
+              Fat binaries (<code>arm64</code> + <code>x86_64</code>, macOS 12.0+) linking strictly to
+              system libraries—includes <code>startrackd</code>, <code>startrack-cli</code>,
+              <code>install_macos.sh</code>, and <code>startrack.icns</code>.
+            </p>
+            <div class="card-meta">
+              <a href="https://github.com/kilodelta8/StarTrack/releases" target="_blank" rel="noopener">Download StarTrack-*-macos-universal.tar.gz &nearr;</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <h3>Ubuntu Linux / OrdnanceOS (x86_64)</h3>
+            <p>
+              Release builds of <code>startrackd</code> and <code>startrack-cli</code> bundled with
+              <code>install_linux.sh</code> for udev <code>/dev/startrack</code> rules and desktop icons.
+            </p>
+            <div class="card-meta">
+              <a href="https://github.com/kilodelta8/StarTrack/releases" target="_blank" rel="noopener">Download StarTrack-*-linux-x86_64.tar.gz &nearr;</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <h3>ESP32-S3 Firmware &amp; Hardware STLs</h3>
+            <p>
+              Pre-compiled PlatformIO <code>esp32-s3-tmc2209</code> binary (<code>.bin</code>) alongside
+              the Rev 1.0 OpenSCAD printable mesh bundle (<code>base_plate</code>, <code>u_yoke</code>,
+              <code>boom_saddle</code>).
+            </p>
+            <div class="card-meta">
+              <a href="https://github.com/kilodelta8/StarTrack/releases" target="_blank" rel="noopener">Download Firmware &amp; STL Zip &nearr;</a>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -294,7 +346,7 @@ ctest --test-dir build --output-on-failure</code></pre>
             <span>Star Track</span>
           </a>
           <p>
-            Built as a modular open-source satellite tracking hardware &amp; software component of the
+            Open-source satellite tracking hardware and software component of the
             <a href="https://kilodelta8.github.io/OrdnanceOS/" target="_blank" rel="noopener">OrdnanceOS</a>
             off-grid emergency communications suite.
           </p>
@@ -302,6 +354,7 @@ ctest --test-dir build --output-on-failure</code></pre>
 
         <div class="footer-links">
           <a href="https://kilodelta8.github.io/OrdnanceOS/" target="_blank" rel="noopener">OrdnanceOS</a>
+          <a href="./api/index.html">API Reference</a>
           <a href="https://github.com/kilodelta8/StarTrack" target="_blank" rel="noopener">GitHub Repository</a>
           <a href="https://github.com/kilodelta8/StarTrack/releases" target="_blank" rel="noopener">Releases</a>
           <a href="https://github.com/kilodelta8/StarTrack/blob/main/docs/WIRING_AND_BOM.md" target="_blank" rel="noopener">Wiring &amp; BOM</a>

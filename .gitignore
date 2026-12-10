@@ -1,7 +1,8 @@
-# Build outputs (CMake / C++ / PlatformIO / Pages staging)
+# Build outputs (CMake / C++ / PlatformIO / Pages / Doxygen)
 build/
 _site/
 dist/
+docs/doxygen/
 cmake-build-*/
 out/
 *.o

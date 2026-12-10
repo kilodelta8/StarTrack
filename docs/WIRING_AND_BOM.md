@@ -37,7 +37,7 @@
 | 1 | 9-DoF IMU + Magnetometer | **Adafruit `BNO055`** Breakout | I2C (`GPIO 10` SDA / `GPIO 11` SCL, addr `0x28`) | On-chip NDOF sensor fusion for auto-leveling (roll/pitch) & magnetic heading |
 | 1 | GPS / GNSS Module | **Adafruit Ultimate GPS `PA1616D`** (MTK3339) | UART2 (`GPIO 12` RX / `GPIO 13` TX, NMEA @ 9600 bps) | Auto-populates observer Lat/Lon/Alt, Maidenhead grid, magnetic declination lookup & UTC |
 | 2 | Homing Limit Switches | **PiBot Mechanical Endstop V5** | Digital active-LOW (`GPIO 14` Az / `GPIO 15` El) | Onboard LED indicator + hardware RC debounce; mounts to endstop bosses |
-| 1 | Field Battery | **12 V LiFePO4 Battery Pack** (12.8 V nominal, ≥ 6 Ah) | XT60 / Anderson Powerpole, fused @ 10 A | Powers TMC2209 `VMOT` directly (OrdnanceOS field power standard) |
+| 1 | Field Battery | **12 V LiFePO4 Battery Pack** (12.8 V nominal, ≥ 6 Ah) | XT60 / Anderson Powerpole, fused @ 5 A | Powers TMC2209 `VMOT` directly (OrdnanceOS field power standard) |
 | 1 | Logic Buck Converter | **LM2596 5 V DC-DC Buck Regulator** | 12 V in → 5.0 V @ 3 A out | Powers ESP32-S3 `5V` rail, BNO055, GPS, and endstops |
 | 4–6 | RF Suppression Chokes | **Fair-Rite Type-31 & Type-43 Snap-On Ferrites** | 3–5 turns per lead (USB, stepper leads, IMU/GPS harnesses) | Mandatory for VHF (144 MHz) & UHF (435 MHz) transmit RF immunity |
 
@@ -92,4 +92,4 @@ All pin assignments below match [`firmware/src/pin_config.h`](../firmware/src/pi
 If you want to validate **`startrackd`**, SGP4 tracking, Hamlib `rotctld`/`rigctld` Doppler control, Gpredict, and SatDump in the field **before** fabricating and wiring the custom NEMA 17 Rev 1.0 head unit, you can use a turnkey Commercial Off-The-Shelf (COTS) alt-azimuth mount:
 
 - **Recommended COTS Head:** **Sky-Watcher AZ-GTi** WiFi GoTo Alt-Az Mount Head (~5 kg payload capacity, standard 3/8"-16 tripod base, dual-axis closed-loop encoders, 12 V DC or AA power).
-- **Integration Path:** Drive the AZ-GTi over Wi-Fi/SynScan UDP or USB-to-EQDirect serial via `indi_skywatcherAltAzMount` / SynScan bridge or Hamlib `rotctld` while exercising the exact same Star Track orbital/Doppler software stack, then swap seamlessly to the custom ESP32-S3 + MG50/MG100 Rev 1.0 head unit once assembled.
+- **Integration Path:** Drive the AZ-GTi over Wi-Fi/SynScan UDP or USB-to-EQDirect serial via `indi_skywatcherAltAzMount` / SynScan bridge or Hamlib `rotctld` while exercising the same Star Track orbital/Doppler software stack, then switch directly to the custom ESP32-S3 + MG50/MG100 Rev 1.0 head unit once assembled.

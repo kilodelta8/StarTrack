@@ -1,9 +1,10 @@
 # @file pages.yml
 # @author John Durham
-# @date 2026-12-09
-# @brief Automated GitHub Pages deployment workflow for the Star Track project website.
-# @details Stages site/ and assets/ into _site/ with root favicon.ico and .nojekyll,
-#          validates all referenced image assets, and deploys to GitHub Pages on push to main.
+# @date 2026-12-10
+# @brief Builds Doxygen API docs and deploys the Star Track GitHub Pages site.
+# @details Runs Doxygen with Graphviz on push to main, stages site/, assets/, and
+#          docs/doxygen/html/ (under /api/) into _site/, verifies all assets exist,
+#          and publishes to GitHub Pages.
 
 name: Deploy GitHub Pages
 
@@ -11,6 +12,15 @@ on:
   push:
     branches:
       - main
+    paths:
+      - "site/**"
+      - "assets/**"
+      - "docs/**"
+      - "software/**"
+      - "firmware/src/**"
+      - "README.md"
+      - "Doxyfile"
+      - ".github/workflows/pages.yml"
   workflow_dispatch:
 
 permissions:
@@ -24,7 +34,7 @@ concurrency:
 
 jobs:
   build:
-    name: Stage GitHub Pages Site
+    name: Build Doxygen API & Stage Pages Site
     runs-on: ubuntu-latest
 
     steps:
@@ -34,22 +44,34 @@ jobs:
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
-      - name: Stage site/ and assets/ into _site/
+      - name: Install Doxygen and Graphviz
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends doxygen graphviz
+
+      - name: Generate Doxygen API documentation
+        run: |
+          doxygen Doxyfile
+          test -s docs/doxygen/html/index.html
+
+      - name: Stage site/, assets/, and Doxygen API into _site/
         run: |
           rm -rf _site
-          mkdir -p _site/assets
+          mkdir -p _site/assets _site/api
           cp -r site/. _site/
           cp -r assets/. _site/assets/
+          cp -r docs/doxygen/html/. _site/api/
           if [[ -f assets/icons/web/favicon.ico ]]; then
             cp assets/icons/web/favicon.ico _site/favicon.ico
           fi
           touch _site/.nojekyll
 
-      - name: Verify staged site images and icons
+      - name: Verify staged site images, icons, and API index
         run: |
           for asset in \
             _site/index.html \
             _site/style.css \
+            _site/api/index.html \
             _site/assets/icon001.png \
             _site/assets/StarTrackBuildInfo.jpeg \
             _site/assets/StarTrackBuildPlans-PortableAzimuth-ElevationAntennaRotator.jpeg \
